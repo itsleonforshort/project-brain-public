@@ -1,0 +1,4 @@
+#!/bin/sh
+# Project Brain pre-commit hook: scan what git has staged for key-shaped text before any commit.
+# Hooks are not stored in the repo. Put this one in place with: npm run hooks:install
+exec node tools/secret-scan.js --staged
