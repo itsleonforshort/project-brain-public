@@ -1,0 +1,3 @@
+# Keep every file exactly as written. The SHA-256 lists (HQ copy, fonts, icons) must stay true on any machine,
+# so git must not change line endings. Added by the Coder, 6 November 2026.
+* -text

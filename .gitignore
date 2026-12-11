@@ -1,0 +1,35 @@
+# Written before git init (Leon's rule). Ask before removing any line.
+
+# Secrets and local settings
+.mcp.json
+.env
+.env.*
+*.key
+*.pem
+.claude/settings.local.json
+
+# Installed packages and build output (root only, so app/hq/dist/office.js stays in the repo)
+node_modules/
+/dist/
+/out/
+/build/
+/snapshots/
+
+# Test output and test profiles (tests use the temp folder; these catch any made here by mistake)
+/test-results/
+/playwright-report/
+/tests/.scratch/
+/.scratch/
+/test-profiles/
+*.log
+
+# Editors and Windows
+.vscode/
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+
+# Web app (architecture-v4)
+/launcher/bin/
+/tests/.out/
