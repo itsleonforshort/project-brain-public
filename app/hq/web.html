@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: blob:">
+  <title>AI Agent HQ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="office"></canvas>
+    <div id="overlay"></div>
+  </div>
+  <aside id="panel">
+    <header>
+      <div class="brand">AI AGENT HQ</div>
+      <button id="pin" title="Keep this window above other windows">On top: OFF</button>
+      <button id="gear" title="Settings" aria-label="Settings" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+      </button>
+    </header>
+    <div id="settings" hidden>
+      <div class="set-title">Settings</div>
+      <div class="set-row">
+        <div>
+          <div class="set-name">Mode</div>
+          <div class="set-help">Demo plays a busy pretend run. Live shows your real Claude Code agents.</div>
+        </div>
+        <div id="modeSwitch">
+          <button data-mode="demo" class="on">Demo</button><button data-mode="live">Live</button>
+        </div>
+      </div>
+    </div>
+    <div id="clock"></div>
+    <section><h2>Projects</h2><div id="projects"></div></section>
+    <section><h2>Team</h2><div id="team"></div></section>
+    <section class="grow"><h2>Activity</h2><div id="feed"></div></section>
+    <div id="detail" hidden></div>
+  </aside>
+  <script src="web-bridge.js"></script>
+  <script src="team.js"></script>
+  <script src="store.js"></script>
+  <script src="demo.js"></script>
+  <script src="ui.js"></script>
+  <script src="dist/office.js"></script>
+</body>
+</html>
