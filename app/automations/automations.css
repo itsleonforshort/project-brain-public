@@ -1,0 +1,447 @@
+/* ==== S1 Stone: the status tokens and shapes (design 3.4, D45). Copied by hand from status set 1 of the mock-up
+   docs/screens/automations-mockups/status-sets.css, which the app never loads. Unit test U16 reads this block: the token values,
+   their contrast on the panel and on the hover row in both looks, and the shapes. Only this block holds a colour value, a round
+   shape or a shadow (the ring and the failed row's 2 px edge); the rest of the sheet uses var(--...) only. ==== */
+:root {
+  --light-green: #7FB894;
+  --light-red: #E07A6E;
+  --light-amber: #D9B25F;
+  --light-grey: #70766E;
+  --red-wash: rgba(224, 122, 110, .09);
+  --amber-wash: rgba(217, 178, 95, .08);
+  --state-off-word: #8D928B;
+}
+:root[data-theme='light'] {
+  --light-green: #2F6F4A;
+  --light-red: #A8382C;
+  --light-amber: #8A5A00;
+  --light-grey: #7D837B;
+  --red-wash: rgba(168, 56, 44, .07);
+  --amber-wash: rgba(138, 90, 0, .08);
+  --state-off-word: #5C645B;
+}
+.shape { display: block; flex: 0 0 auto; width: 11px; height: 11px; }
+.shape.green { background: var(--light-green); border-radius: 50%; }
+.shape.red { background: var(--light-red); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.shape.amber { background: var(--light-amber); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.shape.grey { background: transparent; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--light-grey); }
+.row.failed { background: var(--red-wash); box-shadow: inset 2px 0 0 var(--light-red); }
+/* ==== end of S1 Stone ==== */
+
+/* The Automations panel (design 3.1 and 3.3, mock-up C-2 in the S1 Stone look). Project Brain's own background, text, lines and
+   fonts (look.css). Colours only through var(--...) (U16). Square, flat; only the open/close arrow turns. */
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+button:focus-visible,
+a:focus-visible,
+h1:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+}
+
+h1:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* The header: AUTOMATIONS, the close button, and "Last checked ... Checks every minute ...". */
+.panel-head {
+  flex: 0 0 auto;
+  padding: 22px 16px 12px 24px;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--text);
+}
+
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: square;
+}
+
+.close svg {
+  width: 12px;
+  height: 12px;
+}
+
+.checked {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-3);
+}
+
+.panel-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0 20px 24px 24px;
+}
+
+/* The summary lines: a shape, then the words. */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+}
+
+.summary .item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.line {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+
+/* A client's part. */
+.part {
+  margin-top: 20px;
+}
+
+.client-name {
+  margin: 0;
+  padding: 0 0 6px;
+  font-family: var(--font-head);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.source-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0;
+  padding: 8px 12px;
+  background: var(--amber-wash);
+  border-left: 2px solid var(--light-amber);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--reader-body);
+}
+
+.source-note .shape {
+  margin-top: 4px;
+}
+
+.source-note p {
+  margin: 0;
+}
+
+.part-line {
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.part-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-3);
+}
+
+.group-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 0 6px;
+  border-bottom: 1px solid var(--hairline-strong);
+  font-family: var(--font-head);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.group-label .count {
+  font-family: var(--font-text);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+.toggle {
+  margin-left: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-family: var(--font-text);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* A row: the open/close button's place, the shape, then the name, the detail lines and last the status line (DD175). */
+.row {
+  display: grid;
+  grid-template-columns: 18px 14px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 8px;
+  padding: 9px 4px 9px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.row.has-subs {
+  cursor: pointer;
+}
+
+.row.has-subs:hover {
+  background: var(--hover);
+}
+
+.row .shape {
+  margin-top: 4px;
+  justify-self: center;
+}
+
+.disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 20px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.disc svg {
+  width: 10px;
+  height: 10px;
+}
+
+.disc[aria-expanded='true'] {
+  color: var(--text);
+}
+
+.disc[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+.main-col {
+  min-width: 0;
+}
+
+.nm {
+  display: block;
+  font-size: 14px;
+  line-height: 19px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  margin-top: 3px;
+}
+
+.state {
+  font-size: 11px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.state.green {
+  color: var(--light-green);
+}
+
+.state.red {
+  color: var(--light-red);
+}
+
+.state.amber {
+  color: var(--light-amber);
+}
+
+.state.grey {
+  color: var(--state-off-word);
+}
+
+.role,
+.flag {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+
+.when {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.detail {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+/* The status line's right end (DD175, the S1 picture): "Open in n8n" or "On this PC". When the line has no room it drops to its own
+   line, still at the right; it wraps, it is never cut. */
+.link-end {
+  margin-left: auto;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+
+.n8n-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.n8n-link:hover,
+.n8n-link:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.n8n-link svg {
+  width: 9px;
+  height: 9px;
+}
+
+/* Off or test rows: greyed. */
+.row.grey .nm {
+  font-weight: 400;
+  color: var(--text-2);
+}
+
+.row.grey .detail,
+.row.grey .when,
+.row.grey .flag {
+  color: var(--text-3);
+}
+
+/* A sub workflow, drawn hanging from its main workflow; up to 3 levels. */
+.row.sub .main-col {
+  position: relative;
+  padding-left: 22px;
+}
+
+.row.sub .main-col::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: -10px;
+  height: 20px;
+  width: 11px;
+  border-left: 1px solid var(--quiet);
+  border-bottom: 1px solid var(--quiet);
+}
+
+.row.sub .nm {
+  font-size: 13px;
+}
+
+.row[data-level='2'] .main-col {
+  padding-left: 44px;
+}
+
+.row[data-level='2'] .main-col::before {
+  left: 26px;
+}
+
+.row[data-level='3'] .main-col {
+  padding-left: 66px;
+}
+
+.row[data-level='3'] .main-col::before {
+  left: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

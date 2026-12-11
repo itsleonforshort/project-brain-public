@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="look.css">
+  <link rel="stylesheet" href="automations.css">
+  <script src="strings.js"></script>
+  <script src="automations.js"></script>
+</head>
+<body>
+  <!-- The Automations panel (design 3.1 and 3.3). Every word, the title included, comes from strings.js through automations.js. -->
+  <header class="panel-head">
+    <div class="panel-top">
+      <h1 id="heading" tabindex="-1"></h1>
+      <button id="close" class="close" type="button"></button>
+    </div>
+    <p id="checked" class="checked" hidden></p>
+  </header>
+  <main id="body" class="panel-body">
+    <div id="content"></div>
+  </main>
+</body>
+</html>
