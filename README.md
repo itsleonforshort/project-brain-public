@@ -10,6 +10,41 @@ Brain only shows them. A small program on my PC, called the helper, serves the p
 The picture shows the HQ in **Demo**, its pretend run. In **Live** it shows what my Claude Code agents are doing now.
 It reads this from Claude Code's own session logs on the PC.
 
+## The brain
+
+![A brain: the map of notes, with one note open](docs/brain-note.png)
+
+A brain is a folder of plain notes (Markdown files) and a small viewer page. The viewer draws every note as a dot on a
+map shaped like a brain. A link from one note to another is a line. Each kind of note has its own region:
+
+| Region | What it holds |
+|---|---|
+| Frontal | Projects, decisions |
+| Parietal | Systems, tools |
+| Temporal | People, teams |
+| Occipital | Files, documents |
+| Cerebellum | Day logs, lessons |
+| Brain stem | Rules, the front page |
+
+- **The page only shows notes.** It has no editor. A note is changed in its file, then one script builds the copy the
+  page reads.
+- **It works with no server and no internet.** Its own rules stop the page from making any outside connection. The
+  map libraries are kept in the folder.
+- **It has a 3D and a 2D map, a search, a list of open items, and a health page.** The health page lists broken links,
+  notes with missing details, and text that looks like a secret key.
+
+![The whole map](docs/brain-map.png)
+
+The sample brain in `examples/sample-brain/` holds 18 made-up notes. To see it, open
+`examples/sample-brain/Open Acme Brain.html` in Chrome. After you change a note, build the copy again. Run this from
+the repo folder. It needs Node.js:
+
+```
+node examples/sample-brain/_app/build-snapshot.js examples/sample-brain
+```
+
+## About this copy
+
 This is a copy of my private repo. Client names, the design notes and the tests are left out. The section list here
 holds made-up names.
 
@@ -77,6 +112,7 @@ flowchart LR
 | `app/placeholder/` | The page for a section with no brain |
 | `launcher/` | The source of the Windows launcher (C#) |
 | `tools/` | Tools for building and checking: the dev helper, the picture tool, the secret scan, the output filter |
+| `examples/sample-brain/` | A brain: the viewer page, its code, and 18 made-up notes |
 | `sections.json` | The list of sections, here with made-up names |
 
 ## Try it
@@ -104,16 +140,18 @@ and its gear has the Demo run.
   repo.
 - **The built launcher.** `tools/build-launcher.js` compiles it from `launcher/ProjectBrain.cs`.
 - **The project rules.** Comments that say "CLAUDE.md rule 4" or "rule 13" point to my private rule file.
+- **The brain's auto-update part.** In my own brain, the build also brings one note up to date from status files. That
+  part is not here, so the build prints one line that says it was skipped.
 - **The icon drawings.** `tools/make-icon.js` needs them, so it does not run in this copy.
-- **A sample brain and `automations.json`.** The Automations panel shows only when that file is in the helper's data
-  folder. This copy has no example of either.
+- **`automations.json`.** The Automations panel shows only when that file is in the helper's data folder. This copy
+  has no example of it.
 - **My clients.** Every client name in the code and in `sections.json` is made up.
 
 ## Good to know
 
 - Made for Chrome on Windows 11 and tested only there.
 - The comments and the on-screen words talk about me ("Leon"), because it is my own tool.
-- King, Designer, Integrator, Coder, QA and Tester in the comments are my Claude Code agents. They reviewed each step.
+- King, Orchestrator, Designer, Integrator, Coder, QA, Tester and Humanizer in the comments are my Claude Code agents. They reviewed each step.
 - The fonts are under the SIL Open Font License. Their licence files are next to them.
 
 ## Licence
