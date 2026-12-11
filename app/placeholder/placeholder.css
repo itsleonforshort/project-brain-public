@@ -1,0 +1,79 @@
+/* The placeholder page: Project Brain's own calm page for a section that has no brain yet, or could not be opened
+   (architecture-v3, 5.4 and 5.5). The Big Title block: a small line, the name in large letters, then two quiet lines.
+   Colours only through var(--...) (unit test U16). Square, flat, nothing moves. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 48 px from the left, 44 px from the top of the section. */
+main {
+  position: absolute;
+  left: 48px;
+  top: 44px;
+  right: 48px;
+}
+
+/* The small line: the brand, three spaces, the group. Michroma 11/16, capitals, wide spacing. */
+.small {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: pre;
+  color: var(--text-3);
+}
+
+/* The big name, 18 px below. At most 520 px wide, breaks between words, at most 3 lines, then "...". */
+.big {
+  margin: 18px 0 0;
+  max-width: 520px;
+  font-family: var(--font-head);
+  font-size: 28px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow-wrap: break-word;
+}
+
+/* The two quiet lines, 48 px under the name. */
+.line1 {
+  margin: 48px 0 0;
+  max-width: 520px;
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.line2 {
+  margin: 0;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 25px;
+  font-weight: 400;
+  color: var(--text-2);
+}

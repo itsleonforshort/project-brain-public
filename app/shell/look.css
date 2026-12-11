@@ -1,0 +1,101 @@
+/* Leon's look (architecture-v3, 6): black, white and greys; the brain's colours are the only colour, and only on the brain.
+   This file holds the fonts and the colour tokens. app/shell/look.css and app/placeholder/look.css are equal copies,
+   because each address serves only its own folder (unit tests U15 and U16 check the copies and every contrast number).
+   The fonts are Project Brain's own files (SIL Open Font License 1.1, see fonts/FONTS.md). Nothing is loaded from the internet. */
+
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('fonts/michroma-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Michroma';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('fonts/michroma-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Chivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('fonts/chivo-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Chivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('fonts/chivo-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('fonts/chivo-mono-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Chivo Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url('fonts/chivo-mono-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* The dark look is the first start. data-theme="light" on the page switches to the light look. */
+:root {
+  color-scheme: dark;
+  --bg: #0A0A0B;
+  --surface: #0D0D0F;
+  --text: #F5F5F7;
+  --text-2: #8E8E93;
+  --text-3: #7C7C81;
+  --reader-body: #C7C7CC;
+  --reader-row: #E5E5EA;
+  --quiet: #5E5E63;
+  --hairline: rgba(255, 255, 255, .08);
+  --hairline-strong: rgba(255, 255, 255, .14);
+  --map-lift-inner: #141416;
+  --map-lift-middle: #0A0A0B;
+  --map-lift-outer: #0A0A0B;
+  /* The section chooser's list (PRD 2.8, D30, and architecture-v4 6.8): the row under the mouse or the keys, and the list's one soft shadow. */
+  --hover: #1E1E22;
+  --list-shadow: rgba(0, 0, 0, .55);
+  --font-head: 'Michroma', 'Segoe UI', sans-serif;
+  --font-text: 'Chivo', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Chivo Mono', Consolas, monospace;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --text: #1D1D1F;
+  --text-2: #5E5E63;
+  --text-3: #6C6C71;
+  --reader-body: #3A3A3C;
+  --reader-row: #2C2C2E;
+  --quiet: #8A8A8F;
+  --hairline: rgba(0, 0, 0, .08);
+  --hairline-strong: rgba(0, 0, 0, .14);
+  --map-lift-inner: #FFFFFF;
+  --map-lift-middle: #F5F5F7;
+  --map-lift-outer: #F5F5F7;
+  /* The section chooser's list (PRD 2.8, D30, and architecture-v4 6.8): the row under the mouse or the keys, and the list's one soft shadow. */
+  --hover: #E8E8ED;
+  --list-shadow: rgba(0, 0, 0, .55);
+}
+
+html {
+  background: var(--bg);
+}

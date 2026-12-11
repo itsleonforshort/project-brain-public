@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <!-- The helper sends the exact policy as a header (with frame-src naming each section address and frame-ancestors 'none').
+       This copy is the fallback; its frame-src allows any port on a .localhost name so the test helper's ports work too. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src http://*.localhost:*; worker-src 'self'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark light">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Brain</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="look.css">
+  <link rel="stylesheet" href="shell.css">
+  <script src="theme-boot.js"></script>
+</head>
+<body>
+  <main id="stage"></main>
+  <!-- The Automations side panel's box (design 3.1 and 6.4): over the section on show, under the bar. shell.js makes its one frame on the
+       first open and gives the box its label from strings.js. -->
+  <div id="automations-panel" role="region" hidden></div>
+  <!-- The bar (architecture-v4 6.8): the clear cover (shown only while the list is open), the section chooser, the AUTOMATIONS button
+       (shown only while the list has the Automations row; design 3.2), then the note and the sun. The words, the buttons' parts and the
+       rows come from shell.js and strings.js. -->
+  <div id="bar">
+    <div id="cover" aria-hidden="true" hidden></div>
+    <nav id="chooser">
+      <button id="chooser-button" type="button" aria-expanded="false" aria-controls="names" hidden></button>
+      <div id="names" hidden></div>
+    </nav>
+    <button id="automations-button" type="button" aria-expanded="false" aria-controls="automations-panel" hidden></button>
+    <div id="right">
+      <span id="note" role="status"></span>
+      <button id="theme" type="button"></button>
+    </div>
+  </div>
+  <script src="strings.js"></script>
+  <script src="shell.js"></script>
+</body>
+</html>

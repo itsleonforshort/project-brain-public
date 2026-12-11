@@ -1,0 +1,500 @@
+/* The Project Brain page: the frames, and the quiet bar along the bottom with the section chooser (architecture-v3, 4.4 and 6;
+   architecture-v4, 6.1 and 6.8). Colours only through var(--...) (unit test U16): no colour value is written in this file. Square
+   corners, no gradients, no blur, and one shadow only: the chooser's list (Leon's own exception, PRD D30). The bar is --bar-h high;
+   the section frames fill everything above it, and nothing lies over them while the list and the Automations panel are closed. The one
+   exception to "no colour value" is the marked S1 Stone block just below. */
+
+/* ==== S1 Stone: the bar's status token (design 3.4, D45; task C9b). Copied by hand from the S1 Stone block at the top of
+   app/automations/automations.css, which this page never loads. The bar shows only the failed warning (the triangle and "N failed"),
+   so it needs only --light-red. It is set on the bar, so the chooser's list (inside the bar) has it too. Unit test U16 reads this block:
+   the values, and their contrast on the bar and on the chooser's list in both looks. Only this block holds a colour value. ==== */
+#bar {
+  --light-red: #E07A6E;
+}
+:root[data-theme='light'] #bar {
+  --light-red: #A8382C;
+}
+/* ==== end of S1 Stone ==== */
+
+:root {
+  --bar-h: 48px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* An element with the hidden attribute stays hidden, whatever display a rule below gives it (the cover, the button, the list). */
+[hidden] {
+  display: none !important;
+}
+
+/* The frame area fills the tab above the bar. Every frame is the same size and sits on top of the others. */
+#stage {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: var(--bar-h);
+  background: var(--bg);
+}
+
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: var(--bg);
+}
+
+/* A hidden frame keeps its size (so the office and the map stay put), cannot be clicked, and draws nothing.
+   The script also gives it inert and aria-hidden, so it cannot be reached with Tab or by a screen reader. */
+.frame.hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The bar: 48 px, no line on top. The chooser's button starts 48 px from the left; the sun's right edge is 40 px from the right. */
+#bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  padding: 0 40px 0 48px;
+  background: var(--bg);
+}
+
+/* The clear cover: only while the list is open, over the whole tab (the frames, the note and the sun) and below the chooser. It takes
+   the press that closes the list, so nothing under it gets any part of that press. */
+#cover {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+#chooser {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+/* The chooser's button: no box, no border, no fill. SECTION, the name on show and the chevron, 10 px apart. */
+#chooser-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.caption-small {
+  flex: 0 0 auto;
+  margin-right: 2px;
+  font-family: var(--font-head);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+/* The name on show: Chivo 14 px, whole up to 240 px, then "...". */
+.current {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 240px;
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+}
+
+/* The chevron: a drawn 10 x 10 px line of 1.25 px with square ends. It points up while the list is closed and down while it is open,
+   and never moves. */
+.chevron {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: square;
+  color: var(--text-2);
+  transition: color 120ms;
+}
+
+#chooser-button:hover .chevron,
+#chooser-button[aria-expanded="true"] .chevron {
+  color: var(--text);
+}
+
+#chooser-button:focus-visible,
+#theme:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* The list: a box 58 px from the bottom of the tab and 48 px from the left. Its width is its widest row, from 280 to 400 px, never
+   wider than the tab less 64 px; its height is its rows, at most the tab less 74 px, and then it scrolls inside its box. */
+#names {
+  position: fixed;
+  left: 48px;
+  bottom: 58px;
+  width: max-content;
+  min-width: min(280px, calc(100vw - 64px));
+  max-width: min(400px, calc(100vw - 64px));
+  max-height: calc(100vh - 74px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px 0;
+  background: var(--surface);
+  border: 1px solid var(--text-2);
+  border-radius: 0;
+  box-shadow: 0 12px 32px var(--list-shadow);
+}
+
+/* A group's caption: Michroma 11 px, capitals, a 1 px line above it; 6 px above the line, 14 px from the line to the words, 6 px
+   below them, 16 px from the box's left edge. */
+.caption {
+  margin: 6px 0 0;
+  padding: 14px 16px 6px;
+  border-top: 1px solid var(--hairline-strong);
+  font-family: var(--font-head);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-2);
+}
+
+/* A row: 40 px high, the full width of the box, the name 20 px from the box's left edge and 16 px free at the right. */
+.name {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0 16px 0 20px;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.name .text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* YOU ARE HERE: part of every row's layout, so the box keeps one width, but shown only on the row you are on. */
+.name .here {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 12px;
+  font-family: var(--font-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  visibility: hidden;
+}
+
+.name:hover,
+.name:focus {
+  background: var(--hover);
+}
+
+.name:focus {
+  outline: none;
+}
+
+/* Keyboard focus: a 2 px outline drawn inside the row. */
+.name:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* The row you are on: filled with --text, its name in --bg at weight 600. Hovering it changes nothing. Its keyboard focus outline is
+   --bg, so it shows on the fill. */
+.name[aria-current="page"],
+.name[aria-current="page"]:hover,
+.name[aria-current="page"]:focus {
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.name[aria-current="page"]:focus-visible {
+  outline-color: var(--bg);
+}
+
+.name[aria-current="page"] .here {
+  visibility: visible;
+}
+
+/* A section that could not be opened: a small filled square before its name, in the row's own text colour (so it shows on the
+   filled row too), never a colour of its own. */
+.mark {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  background: currentColor;
+}
+
+#right {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  margin-left: auto;
+  padding-left: 24px;
+}
+
+/* The quiet line: waiting for the helper, the helper is stopped, also open in another tab, cookies needed. It never shortens: in a
+   bar too narrow for it, it wraps onto a second line (48 px holds two lines of 20 px). */
+#note {
+  flex: 0 1 auto;
+  margin-right: 24px;
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-3);
+}
+
+#note:empty {
+  display: none;
+}
+
+/* The light or dark switch: a 32 px square button, a 16 px sun or moon, a line of 1.25 px with square ends. */
+#theme {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color 120ms;
+}
+
+#theme:hover {
+  color: var(--text);
+}
+
+#theme svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: square;
+}
+
+/* The Automations side panel's box (design 3.1 and 6.4; task C9b): fixed at the left, from the top of the tab to the bar, 480 px wide,
+   the whole width below 600 px. It lies over the section on show, which keeps running and stays visible to its right, and under the bar,
+   the cover and the chooser's list (it comes before the bar in the page). Its frame keeps Project Brain's look. Its right edge is a
+   1 px --text-2 line with a soft shadow, like the chooser's list (DD178); the box is hidden while closed, so nothing of it shows then.
+   It slides in and out with a 160 ms transform (shell.js waits PANEL_SLIDE_MS, the same, before it hides the box); no slide under
+   prefers-reduced-motion. */
+#automations-panel {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: var(--bar-h);
+  width: min(480px, 100vw);
+  background: var(--bg);
+  transform: translateX(-100%);
+  transition: transform 160ms ease-out;
+}
+
+/* The edge line and the shadow are on the open state only (task C10a): while the box slides out, no strip of shadow shows at the
+   tab's left edge. */
+#automations-panel.open {
+  border-right: 1px solid var(--text-2);
+  box-shadow: 12px 0 32px var(--list-shadow);
+  transform: none;
+}
+
+.panel-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--bg);
+}
+
+/* The AUTOMATIONS button (design 3.2): after the chooser, behind a short 1 px line; no box, no border, no fill. The word as the SECTION
+   caption; with failures, the triangle before it and "N failed" in --light-red after it. */
+#automations-button {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: 34px;
+  margin: 0 0 0 20px;
+  padding: 0;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color 120ms;
+}
+
+#automations-button::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 1px;
+  height: 16px;
+  margin-right: 20px;
+  background: var(--hairline-strong);
+}
+
+#automations-button:hover,
+#automations-button[aria-expanded="true"] {
+  color: var(--text);
+}
+
+#automations-button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+#automations-button .warn {
+  margin-right: 8px;
+}
+
+.auto-word {
+  font-family: var(--font-head);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.auto-count {
+  margin-left: 10px;
+  font-family: var(--font-text);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--light-red);
+}
+
+/* The failed warning: the S1 Stone triangle, 11 by 11 px, in --light-red (design 3.4), on the AUTOMATIONS button, on the SECTION button
+   and on the Automations row. The words beside it say the same (for the SECTION button, the AUTOMATIONS button next to it), so screen
+   readers skip it. Amber never lights it. */
+.warn {
+  display: block;
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  background: var(--light-red);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* On the Automations row: the triangle and "N FAILED" after the name. */
+.name .warn {
+  margin: 0 6px 0 10px;
+}
+
+.row-count {
+  flex: 0 0 auto;
+  font-family: var(--font-text);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--light-red);
+}
+
+/* A tab narrower than 600 px: the panel takes the whole width. */
+@media (max-width: 599.98px) {
+  #automations-panel {
+    width: 100vw;
+  }
+}
+
+/* A narrow tab: the SECTION caption hides; the name on show stays whole up to 240 px. */
+@media (max-width: 900px) {
+  .caption-small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name,
+  .chevron,
+  #theme,
+  #automations-button,
+  #automations-panel {
+    transition: none;
+  }
+}
