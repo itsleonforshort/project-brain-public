@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <!-- No remote calls, no inline scripts, no eval. connect-src 'none' blocks fetch, XHR and websockets. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Acme Brain</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a0d14'/%3E%3Ccircle cx='12' cy='5.6' r='2.6' fill='%23f5b861'/%3E%3Ccircle cx='17.54' cy='8.8' r='2.6' fill='%234cc9e0'/%3E%3Ccircle cx='17.54' cy='15.2' r='2.6' fill='%23ff7a9c'/%3E%3Ccircle cx='12' cy='18.4' r='2.6' fill='%237bd88f'/%3E%3Ccircle cx='6.46' cy='15.2' r='2.6' fill='%23c08cf0'/%3E%3Ccircle cx='6.46' cy='8.8' r='2.6' fill='%23c9d3e6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="_app/app.css">
+  <script src="_app/js/theme-boot.js"></script>
+</head>
+<body>
+  <div id="app"><div class="loading">Opening Acme Brain...</div></div>
+  <div id="overlay-root"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <noscript>Acme Brain needs JavaScript. Please turn it on in your browser.</noscript>
+
+  <!-- Libraries, kept in this folder (nothing is loaded from the internet). See _app/vendor/VERSIONS.md -->
+  <script src="_app/vendor/purify.min.js"></script>
+  <script src="_app/vendor/marked.umd.js"></script>
+  <script src="_app/vendor/brain-graph.js"></script>
+
+  <!-- The copy of the notes. Made by node _app/build-snapshot.js (Claude runs it after changing notes). The page never writes it. -->
+  <script src="_app/brain-data.js"></script>
+
+  <!-- The app. Order matters: each file uses the ones above it. strings.js (every word on screen) needs nothing, so it is first. -->
+  <script src="_app/js/strings.js"></script>
+  <script src="_app/js/util.js"></script>
+  <script src="_app/js/schema.js"></script>
+  <script src="_app/js/frontmatter.js"></script>
+  <script src="_app/js/parse.js"></script>
+  <script src="_app/js/store.js"></script>
+  <script src="_app/js/search.js"></script>
+  <script src="_app/js/snapshot.js"></script>
+  <script src="_app/js/log.js"></script>
+  <script src="_app/js/icons.js"></script>
+  <script src="_app/js/route.js"></script>
+  <script src="_app/js/ui.js"></script>
+  <script src="_app/js/markdown.js"></script>
+  <script src="_app/js/prefs.js"></script>
+  <script src="_app/js/mapmath.js"></script>
+  <script src="_app/js/graph-common.js"></script>
+  <script src="_app/js/graph3d.js"></script>
+  <script src="_app/js/graph2d.js"></script>
+  <script src="_app/js/views/parts.js"></script>
+  <script src="_app/js/views/map.js"></script>
+  <script src="_app/js/views/reader.js"></script>
+  <script src="_app/js/views/items.js"></script>
+  <script src="_app/js/views/home.js"></script>
+  <script src="_app/js/views/health.js"></script>
+  <script src="_app/js/views/archive.js"></script>
+  <script src="_app/js/views/palette.js"></script>
+  <script src="_app/js/views/shortcuts.js"></script>
+  <script src="_app/js/app.js"></script>
+</body>
+</html>
