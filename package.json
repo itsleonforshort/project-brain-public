@@ -1,0 +1,25 @@
+{
+  "name": "project-brain",
+  "productName": "Project Brain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project Brain: one browser tab for an AI agent HQ and one read-only notes brain per client project, served by a small helper on your own PC",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "esbuild app/hq/src/main.js --bundle --format=iife --outfile=app/hq/dist/office.js --log-level=warning",
+    "helper:dev": "node tools/dev-helper.js",
+    "launcher:build": "node tools/build-launcher.js",
+    "snapshot": "node tools/hq-snapshot.js",
+    "shortcuts": "node tools/shortcuts.js",
+    "secret-scan": "node tools/secret-scan.js --staged",
+    "secret-scan:all": "node tools/secret-scan.js --all",
+    "hooks:install": "node tools/install-hooks.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.64.1",
+    "three": "0.186.1"
+  }
+}

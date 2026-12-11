@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sections": [
+    {
+      "id": "acme",
+      "name": "Acme Corp",
+      "group": "Clients",
+      "brain": null
+    },
+    {
+      "id": "northwind",
+      "name": "Northwind",
+      "group": "Clients",
+      "brain": null
+    },
+    {
+      "id": "bluebird",
+      "name": "Bluebird",
+      "group": "Clients",
+      "brain": null
+    },
+    {
+      "id": "notes",
+      "name": "My Notes",
+      "group": "Personal",
+      "brain": null
+    }
+  ]
+}
